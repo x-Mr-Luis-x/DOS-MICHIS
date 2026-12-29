@@ -159,6 +159,7 @@ label,.lab{font-weight:700;display:block;margin:0 0 6px}
 .rx{display:flex;overflow-x:auto;gap:2px;flex:none;padding:2px 0}.rx button{width:50px;height:50px;padding:5px;flex:none}.rx svg{width:100%;height:100%}.chat .secs{padding:2px 2px 4px;flex:none}.chat .secs button{min-height:40px;padding:3px 12px}
 .frs{display:flex;flex-wrap:wrap;gap:6px;overflow-y:auto;max-height:142px;flex:0 1 auto;min-height:88px;align-content:flex-start}.frs button{border:2px solid var(--ink);border-radius:15px;background:#fff;min-height:40px;padding:4px 12px;text-align:start}.frs .pi{background:var(--pink)}.chat .alb{margin:0;flex:none}
 .nube{position:fixed;z-index:56;left:50%;top:66px;transform:translateX(-50%);width:max-content;max-width:min(88vw,460px);display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid var(--ink);border-radius:24px 22px 26px 20px;padding:8px 18px 8px 10px;font-size:18px;font-weight:700;text-align:start;overflow-wrap:anywhere;box-shadow:0 5px 0 var(--edge);animation:pop .35s}.nube svg{width:50px;flex:none}@keyframes pop{0%{opacity:0;margin-top:-18px}100%{opacity:1;margin-top:0}}
+.aviso{position:fixed;inset:0;z-index:65;background:#3b2b3099;display:grid;place-items:center;padding:18px}.aviso .card{width:min(430px,100%);text-align:center;padding:20px 22px 24px;box-shadow:none;animation:pop .3s}.aviso .gt{width:128px;margin:-84px auto 6px}.aviso h2{font-size:28px;overflow-wrap:anywhere;text-wrap:balance}.aviso p{margin:10px 0 18px}.ops{display:grid;gap:10px}.ops .btn{width:100%}
 .m5{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:52px;margin:auto}.m5 i{aspect-ratio:1;border-radius:3px;background:#eadfd8}.m5 .on{background:var(--h)}
 .pats{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.pats button{border:2px solid var(--ink);border-radius:16px;background:#fff;padding:9px 4px 7px;display:grid;gap:6px;font-size:14px}.pats button[aria-pressed=true]{background:#ffd9e4;box-shadow:0 0 0 2px var(--ink)}
 .edit{display:grid;grid-template-columns:repeat(5,44px);gap:5px}.edit button{height:44px;border:2px solid var(--ink);border-radius:11px;background:#fff}.edit .on{background:var(--h)}
@@ -775,10 +776,10 @@ const PISTA=[...DEFI];{const ok=w=>/^[\p{L}]+$/u.test(w)&&w.length>2&&w.length<1
  for(const[a,b]of CRIA)ad('Definiciones',b,`Cría de: ${a}`);for(const[a,b]of SONI)ad('Definiciones',b,`Sonido que hace: ${a}`);
  for(const k in ART){const w=ART[k].n.split(' ');if(w.length===1)ad('Dibujitos',w[0],'¿Qué es?',k)}}
 const FRASES={
-Amorcito:'Te amo, mi amor|Te extraño muchísimo|Eres mi persona favorita|Me haces muy feliz|Contigo todo es más bonito|Te mando un besito|Abrazo de osito para ti|Qué suerte tenerte|Me encantas|Eres mi lugar seguro|Pienso en ti todo el día|Te quiero hasta la luna y de regreso|Mi corazón es tuyo|Eres lo más lindo del mundo|Quiero verte ya|Gracias por existir|Contigo hasta el infinito|Eres mi casualidad favorita|Tu risa me salva el día|Te elijo todos los días|Me derrites|Qué bonita eres|Qué guapo eres|Mi amorcito precioso|Te comería a besos|Ya quiero abrazarte|Eres mi hogar|Te amo más que a la pizza|Eres mi michi favorito'.split('|'),
+Amorcito:'Te amo, mi amor|Te extraño muchísimo|Eres mi persona favorita|Me haces muy feliz|Contigo todo es más bonito|Te mando un besito|Abrazo de osito para ti|Qué suerte tenerte|Me encantas|Eres mi lugar seguro|Pienso en ti todo el día|Te quiero hasta la luna y de regreso|Mi corazón es tuyo|Eres lo más lindo del mundo|Quiero verte ya|Gracias por existir|Contigo hasta el infinito|Tu risa me salva el día|Te elijo todos los días|Qué bonita eres|Qué guapo eres|Mi amorcito precioso|Ya quiero abrazarte|Eres mi hogar|Eres mi michi favorito'.split('|'),
 Jugando:'¡Otra, otra!|¡Te gané!|Esa no se vale, jiji|Déjame ganar una|¡Qué bonito dibujas!|Eso no parece una dona|¡Apúrate, mi amor!|Espérame tantito|Ya casi termino|Revancha ahora mismo|El que pierda invita el helado|¡Qué suerte tienes!|Tramposito|Vas muy bien|¡Eres increíble en esto!|¿Qué es eso?|Me rindo|¡Equipazo!|Píntale ahí tú|Te toca'.split('|'),
-Risas:'JAJAJA|JIJIJI|No puedo más de la risa|Me morí|Ay, no inventes|Qué oso|Estoy llorando de risa|Eso estuvo buenísimo|Te pasaste|¡Aja!|Ay, ya|Upsi'.split('|'),
-Cariñitos:'Buenos días, solecito|Buenas noches, dulces sueños|¿Ya comiste?|Toma agüita|Descansa, mi vida|Estoy contigo|Todo va a salir bien|Estoy orgulloso de ti|Estoy orgullosa de ti|Perdón, ¿sí?|Ven, te hago piojito|Cuéntame tu día|Avísame cuando llegues|Tú puedes con todo'.split('|')};
+Risas:'JAJAJA|JIJIJI|No puedo más de la risa|Me morí|Ay, no inventes|Estoy llorando de risa|Eso estuvo buenísimo|Te pasaste|Upsi'.split('|'),
+Cariñitos:'Buenos días, solecito|Buenas noches, dulces sueños|¿Ya comiste?|Toma agüita|Descansa, mi vida|Estoy contigo|Todo va a salir bien|Estoy orgulloso de ti|Estoy orgullosa de ti|Perdón, ¿sí?|Tú puedes con todo'.split('|')};
 const piropo=()=>pick(['Mi amor','Corazón','Cielo','Mi vida','Bebé','Solecito','Cosita linda','Bombón','Michi mío','Preciosura'])+', '+pick(['eres','te ves','me pareces','hoy estás','siempre serás'])+' '+pick(['más dulce que','más bonito que','mejor que','más tierno que','más especial que'])+' '+pick(['un helado en verano','mil atardeceres','un gatito dormido','la luna llena','el pan recién hecho','un domingo sin alarma','todas las flores juntas','una lluvia de estrellas','un abrazo en invierno','el último pedazo de pizza','una playlist perfecta','un chocolate caliente'])+' '+pick(['y te amo','y lo sabes','y no exagero','jijiji','y es mi opinión oficial','y te mando un beso','y punto','para siempre']);
 /* bingo: formas para ganar */
 const PATS={linea:['Una línea',[...[0,1,2,3,4].flatMap(i=>[[0,1,2,3,4].map(j=>i*5+j),[0,1,2,3,4].map(j=>j*5+i)]),[0,6,12,18,24],[4,8,12,16,20]]],esquinas:['4 esquinas','1000100000000000000010001'],equis:['X','1000101010001000101010001'],cruz:['Cruz','0010000100111110010000100'],ele:['L','1000010000100001000011111'],te:['T','1111100100001000010000100'],marco:['Marco','1111110001100011000111111'],rombo:['Rombo','0010001010100010101000100'],corazon:['Corazón','0101011111111110111000100'],flecha:['Flecha','0010001110101010010000100'],carita:['Carita','0101001010000001000101110'],llena:['Cartón lleno','1111111111111111111111111'],propia:['La nuestra','']};
@@ -1017,8 +1018,8 @@ function alike(a,b){const n=48,g=c=>{const t=document.createElement('canvas');t.
 
 /* ============ MENSAJES ============ */
 const cb=()=>({
- join(){back=1;if(me==='g')net.send({t:'hi',n:mine.n,c:mine.c});else snd(520,660)},
- left(){if(!S)return;if(me==='h'){if(S.pl.g){S.pl.g.off=1;toast(S.pl.g.n+' se desconectó. Su lugar sigue apartado.');push()}}else{toast('Se perdió la conexión. Reintentando…',5000);S.lost=1;draw()}},
+ join(){back=1;clearTimeout(ause);if($('.preg')?.textContent.includes('se desconectó'))$('.preg').remove();if(me==='g')net.send({t:'hi',n:mine.n,c:mine.c});else snd(520,660)},
+ left(){if(!S)return;if(me==='g'||S.pl.g)espera();if(me==='h'){if(S.pl.g){S.pl.g.off=1;toast(S.pl.g.n+' se desconectó. Su lugar sigue apartado.');push()}}else{toast('Se perdió la conexión. Reintentando…',5000);S.lost=1;draw()}},
  cur(c){const p=$('.paw');if(!p||typeof c[0]!=='number'||typeof c[1]!=='number'||S?.g!=='color')return;p.hidden=false;p.style.left=c[0]/10+'%';p.style.top=c[1]/10+'%'},
  err(e){leave({nohay:'No encontré esa sala. Revisen el código y que la otra persona la tenga abierta.',llena:'Esa sala ya tiene dos michis.',cuenta:'Para jugar aquí hay que abrir la página con sesión iniciada en Claude y tener acceso a ella.',corte:'Se cortó la conexión con la sala. Vuelve a entrar con el mismo código.',red:'No pude conectar. Revisa tu internet e inténtalo otra vez.'}[e]||'Algo falló al conectar. Inténtalo otra vez.')},
  msg(m){if(!m||!m.t)return;
@@ -1028,6 +1029,8 @@ const cb=()=>({
   else if(m.t==='op'&&BD[m.b]&&okOp(m.o)){BD[m.b].add({...m.o,by:other(me)});keepSoon()}
   else if(m.t==='ex'&&BD[m.b]&&Array.isArray(m.p)&&m.p.every(Number.isFinite)){BD[m.b].ext(m.i,m.p,m.z);if(m.z)keepSoon()}
   else if(m.t==='mv'&&BD[m.b]){BD[m.b].mueve(m.i,m);keepSoon()}
+  else if(m.t==='bye')seFue();
+  else if(m.t==='sal'){const o=S?.pl[other(me)];if(o)aviso(o.n+' salió del juego','Saliendo al lobby…',o.c,null,3)}
   else if(m.t==='ch')llega(m.x,other(me));
   else if(m.t==='un'&&BD[m.b])BD[m.b].undo(m.i);
   else if(m.t==='cl'&&BD[m.b])BD[m.b].clear();
@@ -1036,10 +1039,10 @@ const cb=()=>({
   else if(m.t==='img'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.d)&&m.d.length<2e5){own=m.d;screen='';if(S)draw()}
   else if(m.t==='re')fly(m.i,1)}});
 let tok=0;
-async function enter(role,c,old){const my=++tok;me=role;code=c;const h=cb();const N=inClaude?roomNet:peerNet;let nn;try{nn=await N(role,c,h)}catch(e){return my===tok&&h.err(typeof e==='string'?e:'red')}
+async function enter(role,c,old){const my=++tok;me=role;code=c;const h=cb();for(const k of['join','left','cur','err','msg']){const f=h[k];h[k]=(...a)=>{if(my===tok)f(...a)}}const N=inClaude?roomNet:peerNet;let nn;try{nn=await N(role,c,h)}catch(e){return my===tok&&h.err(typeof e==='string'?e:'red')}
  if(my!==tok)return nn.close();net=nn;
  if(role==='h'){S=old?.S||fresh();{const C0=CFG();for(const k in C0)S.cfg[k]={...C0[k],...S.cfg[k]}}S.pl.h.n=mine.n;S.pl.h.c=mine.c;if(old?.S?.pl.g)S.pl.g.off=1;if(old?.b)for(const b of 'hgx'){BD[b].ops=(old.b[b]||[]).filter(okOp);BD[b].redraw()}own=old?.own||null;push()}
- if(!inClaude)safe(()=>history.replaceState(null,'','#sala-'+c))}
+ if(!inClaude)safe(()=>{history.replaceState(null,'','#sala-'+c);history.pushState(1,'','#sala-'+c)})}
 function leave(msg){tok++;net?.close();net=null;S=null;off=0;own=null;screen='';safe(()=>sessionStorage.removeItem('dm-ses'));for(const b of 'hgx')BD[b].clear();if(!inClaude&&!msg)safe(()=>history.replaceState(null,'',location.pathname));home(msg)}
 /* ============ MENSAJITOS Y REACCIONES ============ */
 const mood=m=>()=>head(S?.pl[me]?.c||mine.c,m);
@@ -1048,6 +1051,21 @@ const REACT=[['Corazón',()=>heart(100,104,4.4)],['Risa',mood(1)],['Patita',()=>
 ['Fuego',()=>[['M104 8 C112 48 164 70 164 124 C164 168 134 192 100 192 C66 192 36 168 36 126 C36 98 54 84 60 60 C72 68 78 78 80 88 C98 68 106 40 104 8 Z',O],['M102 98 C108 120 132 130 132 154 C132 174 118 184 100 184 C82 184 68 172 68 154 C68 138 80 132 84 120 C92 124 100 112 102 98 Z',Y,4],...face(100,156,.75)]],
 ['Corona',()=>CROWN],['Flor',()=>flower(100,104,6)],['Aplausos',()=>[...two('M88 176 C52 170 34 140 30 104 C28 90 44 88 48 100 L58 122 L46 62 C44 46 60 42 66 56 L82 112 C94 126 100 150 96 176 Z','#fbd9b4'),['M100 48 L100 18 M78 52 L62 28 M122 52 L138 28','',7,O]]],
 ['Abrazo',()=>[...T(sit('mochi',1),-30,24,.86),...T(sit('gris',1,L),58,24,.86,-1),...heart(100,30,1.5)]],['Pastel',()=>ART.pastelito.s],['Tortuguita',()=>head('tortuga',1)],['Fiesta',()=>[...ACC.fiesta[1],...star(30,60,18),...star(172,66,16,L),...heart(38,140,.9,P),...heart(164,146,.9,R)]],['Trofeo',()=>[...two('M52 44 C10 34 10 96 62 100 L62 84 C36 80 34 56 54 60 Z',Y),['M46 26 L154 26 C158 96 136 124 114 128 L114 152 L136 158 L140 180 L60 180 L64 158 L86 152 L86 128 C64 124 42 96 46 26 Z',Y],...star(100,72,26,W,4)]]];
+/* ============ SALIR, CERRAR SALA Y AVISOS ============ */
+let avT=null,ause=null;
+const quitaAviso=()=>{clearInterval(avT);$('.aviso')?.remove()};
+function aviso(t,p,gato,fin,seg=4){quitaAviso();$('.preg')?.remove();const d=el(`<div class="aviso" role="alertdialog" aria-label="${esc(t)}"><div class="card"><div class="gt">${line(sit(gato,4),{b:1})}</div><h2>${esc(t)}</h2><p>${esc(p)} <b></b></p><button class="btn">Ir ya</button></div></div>`);let n=seg;const go=()=>{quitaAviso();fin?.()},pon=()=>$('p b',d).textContent=n+'…';pon();avT=setInterval(()=>{if(--n<1)go();else pon()},1000);$('button',d).onclick=go;document.body.append(d);$('button',d).focus();snd(440,360)}
+function pregunta(t,p,ops){$('.preg')?.remove();const d=el(`<div class="aviso preg" role="dialog" aria-modal="true" aria-label="${esc(t)}"><div class="card"><div class="gt">${line(sit(mine.c,6),{b:1})}</div><h2>${esc(t)}</h2><p>${esc(p)}</p><div class="ops">${ops.map(([n,,c],i)=>`<button class="btn ${c||''}" data-i="${i}">${esc(n)}</button>`).join('')}</div></div></div>`);const k=e=>{if(e.key==='Escape')cl()},cl=()=>{d.remove();removeEventListener('keydown',k)};addEventListener('keydown',k);d.onclick=e=>{const b=e.target.closest('button');if(b){cl();ops[b.dataset.i][1]?.()}else if(e.target===d)cl()};document.body.append(d);$('button',d).focus();snd(520)}
+/* salir de verdad: primero avisa al otro y luego corta */
+const adios=()=>{clearTimeout(ause);if(!net||!S)return leave();const n=net,h=me==='h';net.send({t:'bye'});net=null;leave();net=null;setTimeout(()=>n.close(),900);toast(h?'Cerraste la sala':'Saliste de la sala')};
+const preguntaSala=()=>{const o=S.pl[other(me)],n=o&&!o.off?o.n:'';me==='h'?pregunta('¿Quieres cerrar la sala?',n?`${n} también saldrá y se borran los puntos.`:'El código dejará de funcionar y se borran los puntos.',[['No, me quedo',null],['Sí, cerrar sala',adios,'alt']]):pregunta('¿Quieres salir de la sala?',`${n||'La otra persona'} se quedará en el salón. Puedes volver con el código ${code}.`,[['No, me quedo',null],['Sí, salir',adios,'alt']])};
+const irAlSalon=()=>{net?.send({t:'sal'});act({k:'lob'})};
+function salir(){if(!S)return leave();if(S.ph==='lobby')return preguntaSala();if(S.ph==='res'||S.r.solo)return act({k:'lob'});pregunta('¿Salir de este juego?','Los dos volverán al salón y esta partida no cuenta.',[['Seguir jugando',null],['Volver al salón',irAlSalon,'alt'],[me==='h'?'Cerrar la sala':'Salir de la sala',adios,'alt']])}
+function seFue(){const o=S?.pl[other(me)],n=o?.n||'La otra persona',c=o?.c||'mochi';if(me==='h'){const j=S.ph!=='lobby';S.pl.g=null;S.ph='lobby';S.r={};push();aviso(n+' salió de la sala',j?'Saliendo al lobby…':'La sala sigue abierta. Este aviso se cierra en',c)}else{clearTimeout(ause);const x=net;net=null;const fin=()=>{x?.close();if(S)leave()};x?.close();aviso(n+' cerró la sala','Saliendo al lobby…',c,fin)}}
+/* se cayó sin avisar: se le espera un ratito */
+const espera=()=>{clearTimeout(ause);ause=setTimeout(()=>{if(!S)return;if(me==='h'){const o=S.pl.g;if(!o?.off||S.ph==='lobby')return;S.ph='lobby';S.r={};push();aviso(o.n+' se desconectó','Saliendo al lobby. Su lugar sigue apartado.',o.c)}else pregunta(S.pl.h.n+' se desconectó','Puede que vuelva. ¿La esperamos?',[['Seguir esperando',espera],['Salir de la sala',adios,'alt']])},15000)};
+addEventListener('beforeunload',e=>{if(S&&net&&S.pl.g&&!S.pl.g.off&&!S.lost){e.preventDefault();e.returnValue=''}});
+addEventListener('popstate',()=>{if(S&&net&&!inClaude){safe(()=>history.pushState(1,'','#sala-'+code));if(!$('.preg'))salir()}});
 function fly(i,theirs){const s=REACT[i];if(!s)return;const w=theirs?other(me):me,sh=i>0&&[1,4,5,6,7,8,9].includes(i)?head(S?.pl[w]?.c||'mochi',{1:1,4:3,5:4,6:5,7:6,8:7,9:2}[i]):s[1]();const f=el(`<div class="fly">${line(sh,{b:1})}</div>`);f.style[theirs?'left':'right']=6+rnd(18)+'%';document.body.append(f);setTimeout(()=>f.remove(),2100);snd(theirs?700:500)}
 let chats=[],nuevo=0,panel=null,ft0='Amorcito';
 const frases=()=>(store.get('dm-frases')||[]).filter(x=>typeof x==='string').slice(0,40);
@@ -1068,7 +1086,7 @@ const HERO=[['M30 214 L330 206 Q338 206 339 214 L352 286 Q352 294 344 294 L20 29
  ...T(sit('carbon',0),0,18,1.02,-1),...T(sit('mochi',1,L),160,18,1.02),
  ['M168 128 Q182 122 196 128 L197 222 L167 222 Z',P],['M167 222 L197 222 L187 246 Q182 252 177 246 Z','#fbe0b9'],['M173.500 238 L190.500 238 L187 246 Q182 252 177 246 Z',P,4],['M168 142 Q182 137 196 142 M167 208 Q182 203 197 208','',4],
  [E(162,178,15,12),'#4d4148',4],[E(202,186,15,12),'#fffaf0',4]];
-function home(msg){if(panel)abreChat();chats=[];$('.nube')?.remove();document.body.dataset.g='home';document.body.dataset.p='';$('.sheet')?.remove();$('#bar').hidden=$('#react').hidden=true;$('#cd').hidden=true;screen='home';
+function home(msg){$('.preg')?.remove();clearTimeout(ause);if(panel)abreChat();chats=[];$('.nube')?.remove();document.body.dataset.g='home';document.body.dataset.p='';$('.sheet')?.remove();$('#bar').hidden=$('#react').hidden=true;$('#cd').hidden=true;screen='home';
  const hc=/^#sala-([A-Z]{4})$/i.exec(location.hash)?.[1]||'';
  app.innerHTML=`<div class="home"><div class="hero"><h1>Dos<br>Michis</h1>${line(HERO,{v:'-8 0 372 306',b:1})}</div>
  <form class="card in"><span class="tape"></span><div><label for="nm">Tu nombre</label><input id="nm" maxlength="14" autocomplete="off" placeholder="¿Cómo te dicen?"></div>
@@ -1257,7 +1275,7 @@ $('#rb').innerHTML=line(REACT[0][1]());$('#rb').onclick=abreChat;
 var pinta=()=>{const c=S?.pl[me]?.c;if($('#react').dataset.c===c)return;$('#react').dataset.c=c;$('#react').innerHTML=[0,1,4,10].map(i=>`<button data-i="${i}" aria-label="${REACT[i][0]}">${line(REACT[i][1]())}</button>`).join('')+'<button id="cb" class="cbt">Mensajitos</button>'};pinta();
 $('#react').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='cb')return abreChat();fly(+b.dataset.i);net?.send({t:'re',i:+b.dataset.i})};
 $('#snd').innerHTML=SPK(mute);$('#snd').onclick=()=>{mute=!mute;store.set('dm-mute',mute);$('#snd').innerHTML=SPK(mute);snd(600)};
-$('#bx').onclick=()=>{if(S&&S.ph!=='lobby')return act({k:'lob'});const b=$('#bx');if(b.dataset.s)return leave();b.dataset.s=1;toast('Toca otra vez para salir de la sala');setTimeout(()=>delete b.dataset.s,2800)};
+$('#bx').onclick=salir;
 const old=store.ses()&&store.get('dm-ses',sessionStorage);
 if(old&&mine.n&&Date.now()-old.t<72e5&&/^[A-Z]{4}$/.test(old.code)&&(old.me==='g'||old.S)){const y=old.S?.pl?.h;if(y)mine={n:y.n,c:y.c};else if(old.yo)mine=old.yo;wait('Volviendo a la sala '+old.code+'…');enter(old.me,old.code,old)}else home();
 }
